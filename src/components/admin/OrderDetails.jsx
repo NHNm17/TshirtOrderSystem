@@ -7,7 +7,8 @@ import {
   Calendar,
   MessageCircle,
   Download,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Shirt
 } from 'lucide-react'
 
 import StatusBadge from './StatusBadge'
@@ -32,6 +33,9 @@ export default function OrderDetails({
   )
 
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
+
+  const tshirtType =
+    order.tshirt_type === 'oversize' ? 'Oversize' : 'Regular Size'
 
   function formatDate(date) {
     if (!date) return '-'
@@ -136,6 +140,20 @@ export default function OrderDetails({
               <h3 className="mb-4 font-bold text-gray-900">
                 Order Information
               </h3>
+
+              {/* T-shirt Type */}
+              <div className="mb-5 flex items-center justify-between rounded-xl bg-gray-50 p-4">
+                <div className="flex items-center gap-3">
+                  <Shirt size={20} className="text-gray-500" />
+                  <span className="text-sm text-gray-600">
+                    T-shirt Type
+                  </span>
+                </div>
+
+                <span className="rounded-full bg-black px-3 py-1.5 text-xs font-bold text-white">
+                  {tshirtType}
+                </span>
+              </div>
 
               <div className="mb-5 flex items-center justify-between">
                 <span className="text-sm text-gray-500">Current Status</span>

@@ -68,11 +68,12 @@ export default function OrdersTable({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[850px] text-left">
+        <table className="w-full min-w-[950px] text-left">
           <thead className="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
             <tr>
               <th className="px-5 py-4">Order</th>
               <th className="px-5 py-4">Customer</th>
+              <th className="px-5 py-4">T-shirt Type</th>
               <th className="px-5 py-4">WhatsApp</th>
               <th className="px-5 py-4">Quantity</th>
               <th className="px-5 py-4">Date</th>
@@ -84,13 +85,13 @@ export default function OrdersTable({
           <tbody className="divide-y divide-gray-100">
             {loading ? (
               <tr>
-                <td colSpan="7" className="px-5 py-12 text-center text-sm text-gray-500">
+                <td colSpan="8" className="px-5 py-12 text-center text-sm text-gray-500">
                   Loading orders...
                 </td>
               </tr>
             ) : orders.length === 0 ? (
               <tr>
-                <td colSpan="7" className="px-5 py-14 text-center">
+                <td colSpan="8" className="px-5 py-14 text-center">
                   <ShoppingBag
                     size={35}
                     className="mx-auto text-gray-300"
@@ -119,6 +120,14 @@ export default function OrdersTable({
                     <p className="font-medium text-gray-800">
                       {order.customer_name}
                     </p>
+                  </td>
+
+                  <td className="px-5 py-4">
+                    <span className="inline-flex whitespace-nowrap rounded-full bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700">
+                      {order.tshirt_type === 'oversize'
+                        ? 'Oversize'
+                        : 'Regular Size'}
+                    </span>
                   </td>
 
                   <td className="px-5 py-4 text-sm text-gray-600">

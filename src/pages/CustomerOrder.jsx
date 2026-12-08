@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { LoaderCircle, ShoppingBag } from 'lucide-react'
+import { LoaderCircle, ShoppingBag, Shirt, Check } from 'lucide-react'
 
 import { supabase } from '../services/supabase'
 import { submitCustomerOrder } from '../services/orderService'
@@ -22,6 +22,8 @@ export default function CustomerOrder() {
   const navigate = useNavigate()
 
   const [formData, setFormData] = useState(initialCustomer)
+
+  const [tshirtType, setTshirtType] = useState('regular')
 
   const [sizes, setSizes] = useState([])
 
@@ -71,6 +73,12 @@ export default function CustomerOrder() {
       ...previous,
       [name]: value
     }))
+  }
+
+  // T-shirt type selection
+
+  function handleTshirtTypeChange(type) {
+    setTshirtType(type)
   }
 
   // Colour selection
@@ -165,6 +173,11 @@ export default function CustomerOrder() {
       return
     }
 
+    if (!['regular', 'oversize'].includes(tshirtType)) {
+      setError('Please select a valid T-shirt type.')
+      return
+    }
+
     if (!selectedColours.length) {
       setError('Please select at least one T-shirt colour.')
       return
@@ -186,7 +199,8 @@ export default function CustomerOrder() {
       const result = await submitCustomerOrder({
         customer: formData,
         quantities: validQuantities,
-        stickerFile
+        stickerFile,
+        tshirtType
       })
 
       navigate('/order-success', {
@@ -248,6 +262,54 @@ export default function CustomerOrder() {
             onChange={handleCustomerChange}
           />
 
+          {/* T-shirt Type Selection */}
+
+          <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
+
+            <div className="mb-5 flex items-center gap-3">
+              <Shirt size={21} />
+
+              <div>
+                <h2 className="text-lg font-bold text-gray-900">
+                  T-shirt Type
+                </h2>
+
+                <p className="mt-1 text-sm text-gray-500">
+                  Select your preferred T-shirt style.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+
+              {[
+                { value: 'regular', label: 'Regular Size' },
+                { value: 'oversize', label: 'Oversize' }
+              ].map((type) => {
+                const isSelected = tshirtType === type.value
+
+                return (
+                  <button
+                    key={type.value}
+                    type="button"
+                    onClick={() => handleTshirtTypeChange(type.value)}
+                    aria-pressed={isSelected}
+                    className={`relative flex min-h-16 items-center justify-center gap-2 rounded-xl border-2 px-3 py-4 text-sm font-bold transition ${
+                      isSelected
+                        ? 'border-black bg-black text-white'
+                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-400'
+                    }`}
+                  >
+                    {isSelected && <Check size={17} />}
+                    {type.label}
+                  </button>
+                )
+              })}
+
+            </div>
+
+          </section>
+
           <ColourSelector
             selectedColours={selectedColours}
             onToggle={toggleColour}
@@ -284,6 +346,16 @@ export default function CustomerOrder() {
             </div>
 
             <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-5">
+              <span className="text-sm text-gray-600">
+                T-shirt Type
+              </span>
+
+              <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-semibold text-gray-800">
+                {tshirtType === 'regular' ? 'Regular Size' : 'Oversize'}
+              </span>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-5">
               <span className="text-sm text-gray-600">
                 Total T-Shirts
               </span>
