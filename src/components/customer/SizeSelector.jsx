@@ -10,10 +10,12 @@ export default function SizeSelector({
     <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
       <div className="mb-5">
         <h2 className="text-lg font-bold text-gray-900">
-          Select T-Shirt Sizes
+          Select T-Shirt Sizes / ටී-ෂර්ට් size තෝරන්න
         </h2>
         <p className="mt-1 text-sm text-gray-500">
           You can select multiple sizes.
+          <br/>
+          ඔබට size කිහිපයක් තෝරා ගත හැක.
         </p>
       </div>
 

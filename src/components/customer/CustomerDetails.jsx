@@ -16,7 +16,7 @@ export default function CustomerDetails({ formData, onChange }) {
       <div className="grid gap-5">
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
-            Full Name *
+            Full Name/ සම්පූර්ණ නම *
           </label>
           <input
             type="text"
@@ -32,7 +32,7 @@ export default function CustomerDetails({ formData, onChange }) {
 
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
-            WhatsApp Number *
+            WhatsApp Number/ WhatsApp අංකය *
           </label>
           <input
             type="tel"
@@ -46,12 +46,14 @@ export default function CustomerDetails({ formData, onChange }) {
           />
           <p className="mt-1 text-xs text-gray-500">
             Please enter a number that can receive WhatsApp messages.
+            <br/>
+            WhatsApp පණිවිඩ ලබා ගත හැකි අංකයක් ඇතුළත් කරන්න.
           </p>
         </div>
 
         <div>
           <label className="mb-2 block text-sm font-semibold text-gray-700">
-            Delivery Address *
+            Delivery Address/ ලිපිනය *
           </label>
           <textarea
             name="delivery_address"

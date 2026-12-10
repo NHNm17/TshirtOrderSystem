@@ -271,11 +271,11 @@ export default function CustomerOrder() {
 
               <div>
                 <h2 className="text-lg font-bold text-gray-900">
-                  T-shirt Type
+                  T-shirt Type /ටී-ෂර්ට් වර්ගය
                 </h2>
 
                 <p className="mt-1 text-sm text-gray-500">
-                  Select your preferred T-shirt style.
+                  Select your preferred T-shirt style.<br/>ඔබ කැමති ටී-ෂර්ට් විලාසය තෝරන්න.
                 </p>
               </div>
             </div>

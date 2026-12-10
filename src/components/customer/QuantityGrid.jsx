@@ -20,12 +20,13 @@ const totalQuantity = colours.reduce((total, colour) => {
     return (
       <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
         <h2 className="text-lg font-bold text-gray-900">
-          Quantity Selection
+          Quantity Selection / ප්‍රමාණය තෝරන්න
         </h2>
 
         <p className="mt-3 rounded-xl bg-gray-50 p-4 text-sm text-gray-500">
           Please select at least one colour and one size to generate
-          your quantity grid.
+          your quantity grid.<br/>
+          ඔබේ ප්‍රමාණ වගුව (quantity grid) සකසා ගැනීම සඳහා, අවම වශයෙන් එක් වර්ණයක් සහ එක් ප්‍රමාණයක් තෝරන්න.
         </p>
       </section>
     )
@@ -35,12 +36,15 @@ const totalQuantity = colours.reduce((total, colour) => {
     <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
       <div className="mb-5">
         <h2 className="text-lg font-bold text-gray-900">
-          T-Shirt Quantity
+          T-Shirt Quantity / ටී-ෂර්ට් ප්‍රමාණය
         </h2>
 
         <p className="mt-1 text-sm text-gray-500">
           Enter the quantity for each colour and size combination.
-          Leave unwanted combinations as zero.
+          Leave unwanted combinations as zero. 
+          <br/>
+          එක් එක් වර්ණය සහ size එකතුව සඳහා ප්‍රමාණය ඇතුළත් කරන්න.
+          අවශ්‍ය නොවන එකතු සඳහා අගය 'ශුන්‍ය' (0) ලෙස තබන්න.
         </p>
       </div>
 
@@ -49,7 +53,7 @@ const totalQuantity = colours.reduce((total, colour) => {
           <thead>
             <tr className="bg-gray-50">
               <th className="sticky left-0 z-10 bg-gray-50 px-4 py-4 text-left font-semibold text-gray-700">
-                Colour
+                Colour / වර්ණය
               </th>
 
               {sizes.map((size) => (
@@ -104,6 +108,8 @@ const totalQuantity = colours.reduce((total, colour) => {
       <div className="mt-5 flex items-center justify-between rounded-xl bg-gray-50 p-4">
         <span className="text-sm font-semibold text-gray-700">
           Total T-Shirts
+          <br/>
+          T-Shirts එකතුව
         </span>
 
         <span className="text-2xl font-bold text-gray-900">

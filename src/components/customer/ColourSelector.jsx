@@ -23,12 +23,14 @@ export default function ColourSelector({
 
       <div className="mb-5">
         <h2 className="text-lg font-bold text-gray-900">
-          Select T-Shirt Colours
+          Select T-Shirt Colours<br/>ටී-ෂර්ට් වර්ණ තෝරන්න
         </h2>
 
         <p className="mt-1 text-sm text-gray-500">
           Refer to the colour chart and select your preferred
           colour numbers. You can select multiple colours.
+          වර්ණ සටහන (colour chart) බලා, ඔබට අවශ්‍ය වර්ණ අංක තෝරා ගන්න. 
+          ඔබට වර්ණ කිහිපයක් වුවද තෝරා ගත හැක.
         </p>
       </div>
 
@@ -89,7 +91,7 @@ export default function ColourSelector({
       <div className="mt-6 rounded-xl bg-gray-50 p-4">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-gray-700">
-            Selected Colours
+            Selected Colours / තෝරාගත් වර්ණ
           </p>
 
           <span className="text-xs font-medium text-gray-500">

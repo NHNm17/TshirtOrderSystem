@@ -47,11 +47,14 @@ export default function StickerUpload({ file, onChange }) {
     <section className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
       <div className="mb-5">
         <h2 className="text-lg font-bold text-gray-900">
-          Custom Sticker Design
+          Custom Sticker Design <br/>
+          ඔබ කැමති ස්ටිකර් නිර්මාණය
         </h2>
 
         <p className="mt-1 text-sm text-gray-500">
           Upload the image you want to use for your customised T-shirts.
+          <br/>
+          ඔබ කැමති ටී-ෂර්ට් (T-shirts) සඳහා භාවිතා කිරීමට අවශ්‍ය ස්ටිකරය උඩුගත කරන්න.
         </p>
       </div>
 
